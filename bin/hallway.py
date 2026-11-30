@@ -2649,6 +2649,19 @@ def ledger_state(conn, gh=None, jira=None):
             m = re.search(r"(\d{3,})", str(r.get("pr") or "")) or re.match(r"PR (\d+)$", r["ticket"])
             if m and m.group(1) not in open_reqs:
                 r["review_done"] = True
+    try:
+        runs = json.load(open(os.path.join(ROOT, "reviews", "runs.json")))
+    except Exception:
+        runs = {}
+    for r in rows:
+        if (r.get("session") or {}).get("handle") != REVIEWER_HANDLE:
+            continue
+        m = re.search(r"(\d{3,})", str(r.get("pr") or "")) or re.match(r"PR (\d+)$", r["ticket"])
+        fu = m and (runs.get(m.group(1)) or {}).get("followup")
+        if fu:
+            if fu.get("state") == "working" and time.time() - (fu.get("at") or 0) > 3900:
+                fu = dict(fu, state="failed", answer="No answer came back within an hour (the deck may have restarted).")
+            r["reviewer_followup"] = fu
     rows = _one_row_per_ticket(rows)
     tp = conf.get("ticket_projects") or {}
     folders = {k: os.path.expanduser(v) for k, v in (conf.get("project_folders") or {}).items()}
@@ -3173,6 +3186,10 @@ def cmd_handled(conn, args):
 # What's new, newest first. The deck shows entries newer than what the viewer dismissed;
 # the first session after an update tells the user once, in one line, with how to turn it on.
 WHATS_NEW = [
+    ("0.17.5", "See the reviewer's answer",
+     "When you message the background PR reviewer from the Ledger, the row now shows that it's working on "
+     "your message, then its answer. The session picker under Act on it is a searchable list, and on a "
+     "phone the Ledger keeps the bottom tab bar."),
     ("0.17.0", "Reviews without a reviewer session",
      "Set \"review_agent\": \"background\" and the deck reviews each pull request that asks for your review "
      "with Claude Code in the background, no session needed. Held reviews sit under Needs you, in the "
@@ -3595,20 +3612,50 @@ def review_followup(number, text):
     log = os.path.join(ROOT, "reviews", "logs", "%s-%s.log" % (rec["repo"].split("/")[-1], number))
     prompt = ("[Hallway] From your user: " + text + "\n\n(You are still running unattended: nobody can answer "
               "questions. Do what your user asked, keep your Ledger row current with `hallway --as %s ...`, "
-              "and stop.)" % REVIEWER_HANDLE)
+              "and stop. Your final message is shown to your user on the deck, under this pull request, as "
+              "your answer: make it a short, plain reply to what they asked.)" % REVIEWER_HANDLE)
+    _review_followup_mark(number, state="working", ask=text[:1000], at=time.time(), answer="", done_at=0)
 
     def run():
+        answer, ok = "", False
         with _REVIEW_LOCK, open(log, "a") as out:
             out.write("\n\nfollow-up from your user %s\n\n" % time.ctime())
             out.flush()
             try:
-                subprocess.run([claude, "--resume", rec["session"], "-p", prompt, "--permission-mode",
-                                conf.get("review_permission_mode") or "auto"], cwd=rec["dir"],
-                               stdout=out, stderr=subprocess.STDOUT, timeout=3600)
+                p = subprocess.run([claude, "--resume", rec["session"], "-p", prompt, "--permission-mode",
+                                    conf.get("review_permission_mode") or "auto"], cwd=rec["dir"],
+                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=3600)
+                out.write(p.stdout or "")
+                answer, ok = (p.stdout or "").strip(), p.returncode == 0
             except Exception as e:
                 out.write("\nfollow-up failed: %s\n" % e)
+                answer = "The reviewer could not run: %s" % e
+        _review_followup_mark(number, state="answered" if ok and answer else "failed",
+                              answer=answer[-4000:], done_at=time.time())
     threading.Thread(target=run, daemon=True).start()
     return True
+
+
+def _review_followup_mark(number, **kw):
+    """Record a follow-up's progress on the review's runs.json entry, for the deck."""
+    import threading
+    global _REVIEW_RUNS_LOCK
+    if _REVIEW_RUNS_LOCK is None:
+        _REVIEW_RUNS_LOCK = threading.Lock()
+    path = os.path.join(ROOT, "reviews", "runs.json")
+    with _REVIEW_RUNS_LOCK:
+        try:
+            runs = json.load(open(path))
+        except Exception:
+            return
+        rec = runs.get(str(number))
+        if not rec:
+            return
+        rec["followup"] = dict(rec.get("followup") or {}, **kw)
+        json.dump(runs, open(path, "w"))
+
+
+_REVIEW_RUNS_LOCK = None
 
 
 def _gh_login():

@@ -174,10 +174,14 @@ button,textarea{font:inherit;color:inherit}
 #glance .need .n2{font-size:15px}
 #glance .btn{padding:10px 14px;border-radius:9px;font-size:11px}
 #glance .msg{padding:12px 22px}
-.tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:10px 0 calc(env(safe-area-inset-bottom) + 10px);border-top:1px solid rgba(255,255,255,.06);background:rgba(4,8,13,.94);backdrop-filter:blur(10px);font:500 10px var(--sans);z-index:30}
+body.mobile .tabbar{display:flex}
+body.mobile .top{display:none}
+body.mobile #ledger{padding-top:calc(env(safe-area-inset-top) + 18px)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;display:none;justify-content:space-around;padding:10px 0 calc(env(safe-area-inset-bottom) + 10px);border-top:1px solid rgba(255,255,255,.06);background:rgba(4,8,13,.94);backdrop-filter:blur(10px);font:500 10px var(--sans);z-index:30}
 .tabbar a{color:#61717c;text-decoration:none;text-align:center;min-width:64px}
 .tabbar a.on{color:var(--cyan)}
-.tabbar i{display:block;width:22px;height:22px;margin:0 auto 4px;border:1.6px solid currentColor;border-radius:7px}
+.tabbar svg{display:block;width:24px;height:24px;margin:0 auto 4px;fill:none;stroke:currentColor;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a{color:#9fb3bf}
 
 /* --- ledger --- */
 #ledger{padding:80px 28px 60px;max-width:1500px;margin:0 auto;min-height:100vh}
@@ -185,8 +189,13 @@ button,textarea{font:inherit;color:inherit}
 #ledger .lsub{color:var(--dim);font-size:14px;margin:6px 0 20px}
 #ledger .lsub b{color:var(--text);font-weight:500}
 .lcards{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:12px}
-.lsubs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.lsubs .lchip b{color:var(--text);margin-left:6px;font-weight:600}
+.seg{display:flex;gap:2px;height:38px;box-sizing:border-box;padding:3px;border:1px solid var(--line);border-radius:6px;background:#0b1520}
+.seg[hidden]{display:none}
+.seg .lchip{display:flex;align-items:center;padding:0 12px;border:0;border-radius:4px;background:transparent;color:var(--text)}
+.seg .lchip:hover{background:rgba(94,242,255,.05)}
+.seg .lchip.on{background:rgba(94,242,255,.12);color:#fff}
+.seg .lchip:focus-visible{outline:2px solid #5ef2ff;outline-offset:-2px}
+.seg .lchip b{margin-left:6px;font-weight:600;color:#fff}
 .lcard{all:unset;box-sizing:border-box;cursor:pointer;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:#0b1520;position:relative;overflow:hidden}
 .lcard:hover{border-color:var(--line2)}
 .lcard.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset,0 0 30px color-mix(in srgb,var(--c) 18%,transparent)}
@@ -199,7 +208,6 @@ button,textarea{font:inherit;color:inherit}
 .lsearch input{all:unset;flex:1;font:400 14px var(--sans);color:#fff}
 .lchip{all:unset;cursor:pointer;font:500 12px var(--sans);color:var(--dim);padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:#0b1520}
 .lchip.on{color:#fff;border-color:var(--line2)}
-.lgrp{display:flex;gap:4px}
 .lact{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .lact select,.lact textarea{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:6px;color:#fff;padding:9px 10px;font:400 13px/1.45 var(--sans);outline:none}
 .lact select{margin-bottom:8px}
@@ -211,6 +219,25 @@ button,textarea{font:inherit;color:inherit}
 .ltab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0b1520}
 .ltab table{width:100%;border-collapse:collapse}
 .ltab thead th{background:#0a141e;text-align:left;font:600 10px var(--mono);letter-spacing:.16em;color:var(--dim);padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.cbox{position:relative;margin-bottom:8px}
+.cbtn{all:unset;box-sizing:border-box;width:100%;height:38px;display:flex;align-items:center;gap:10px;padding:0 12px;border:1px solid var(--line2);border-radius:6px;background:rgba(0,0,0,.35);color:#fff;cursor:pointer;font:400 13px var(--sans)}
+.cbtn:hover{border-color:#5ef2ff66}
+.cbtn:focus-visible{outline:2px solid #5ef2ff;outline-offset:1px}
+.cbtn .cl,.copt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbtn .cl{flex:1;display:block}
+.cbtn b,.copt b{font-weight:500;color:#fff}
+.cbtn em,.copt em{font-style:normal;font-size:12px;color:var(--text);margin-left:8px}
+.cbtn em.cph{margin:0;padding:0;border:0;font-size:13px}
+.cbtn svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.cbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.cpop{position:fixed;z-index:80;display:flex;flex-direction:column;box-sizing:border-box;padding:6px;background:#0b1520;border:1px solid var(--line2);border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.cpop[hidden]{display:none}
+.cpop .lfind{flex:none;margin:0 0 4px;padding:7px 10px;font-size:13px}
+.cbl{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#1c3442 transparent}
+.copt{padding:7px 10px;border-radius:5px;cursor:pointer;font:400 13px var(--sans)}
+.copt:hover,.copt.hi{background:rgba(94,242,255,.10)}
+.copt[aria-selected=true] b::after{content:"  ✓";color:#5ef2ff}
+.cnone{padding:8px 10px;font:400 13px var(--sans);color:var(--text)}
 .lfind{width:100%;box-sizing:border-box;margin:0 0 8px;padding:9px 12px;background:#0b1520;color:var(--text);border:1px solid var(--line);border-radius:8px;font:400 13px var(--sans)}
 .lfind:focus{outline:none;border-color:#5ef2ff}
 #news{position:fixed;right:18px;bottom:18px;z-index:60;max-width:420px;background:#0b1520;border:1px solid var(--line2);border-left:3px solid #5ef2ff;border-radius:10px;padding:14px 16px;box-shadow:0 10px 40px rgba(0,0,0,.5);font:400 13px var(--sans);color:var(--text)}
@@ -222,7 +249,7 @@ button,textarea{font:inherit;color:inherit}
 .lmeta b{padding:1px 5px;border-radius:3px;border:1px solid currentColor;font-weight:600}
 .lmeta b.p0{color:#ff5470}.lmeta b.p1{color:#ffb547}.lmeta b.p2{color:#7f99a7}.lmeta b.p3,.lmeta b.p4{color:#4f6673}
 .lmeta i{font-style:normal;color:#c3a6ff}
-.lrel{background:#0b1520;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:500 12px var(--sans)}
+.lrel{height:38px;box-sizing:border-box;background:#0b1520;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:0 10px;font:500 12px var(--sans)}
 .ltab tr.grp .chev{font-style:normal;display:inline-block;width:16px;opacity:.7}
 .ltab tr.grp:hover .chev{opacity:1}
 .ltab tr.row{cursor:pointer;border-bottom:1px solid rgba(94,242,255,.07)}
@@ -250,6 +277,7 @@ button,textarea{font:inherit;color:inherit}
 .lwho .wt b{display:block;font-weight:600;color:#fff;font-size:13px}
 .lwho .wt span{display:block;font-size:11.5px;color:var(--dim)}
 .lsince{font:500 12px var(--mono);color:var(--dim);white-space:nowrap}
+.ldetbox p.fu{white-space:pre-wrap}
 .lout{display:block;margin-top:6px;font:600 9.5px var(--mono);letter-spacing:.08em;color:var(--red)}
 .lsince.old{color:var(--amber)}
 .lactcell{text-align:right;white-space:nowrap}
@@ -326,10 +354,11 @@ body.phone .top{display:none}
   <h1>Where everything stands</h1>
   <div class="lsub">Every ticket your sessions are working on, kept current by the sessions themselves, plus every open PR of yours on GitHub. <b>Click a row</b> for details.</div>
   <div class="lcards" id="lcards"></div>
-  <div class="lsubs" id="lsubs" hidden></div>
-  <div class="lbar">
-    <div class="lsearch"><span style="color:var(--dim)">⌕</span><input id="lq" placeholder="Search a ticket, PR, person or word…"></div>
-    <span class="lgrp"><button class="lchip" data-g="status">By status</button><button class="lchip" data-g="project">By project</button><button class="lchip" data-g="release">By release</button></span><select class="lrel" id="lRel" title="Show one Jira fix version"></select>
+  <div class="lbar" role="toolbar" aria-label="Filter the Ledger">
+    <div class="lsearch"><span style="color:var(--dim)">⌕</span><input id="lq" placeholder="Search a ticket, PR, person or word…" aria-label="Search the Ledger"></div>
+    <div class="seg" id="lsubs" role="group" aria-label="Narrow this card" hidden></div>
+    <div class="seg" role="group" aria-label="Group rows by" title="Group rows by"><button class="lchip" data-g="status">Status</button><button class="lchip" data-g="project">Project</button><button class="lchip" data-g="release">Release</button></div>
+    <select class="lrel" id="lRel" aria-label="Show one Jira fix version" title="Show one Jira fix version"></select>
     <button class="lbulk" id="lBulk" hidden></button>
   </div>
   <div class="ltab"><table><thead><tr><th style="width:150px">TICKET</th><th>WHAT IT IS</th><th style="width:160px">STATUS</th><th style="width:150px">PR</th><th style="width:240px">WAITING ON</th><th style="width:80px">SINCE</th><th style="width:120px"></th></tr></thead><tbody id="lrows"></tbody></table></div>
@@ -360,8 +389,8 @@ body.phone .top{display:none}
   <div id="gAll"><div class="gsec"><span>ALL SESSIONS · TAP TO MESSAGE</span><span id="gAllN"></span></div><div id="gList"></div></div>
   <div id="gComms"><div class="gsec"><span>LIVE COMMS</span><span></span></div><div id="gFeed"></div></div>
   <div id="gDone"><div class="gsec"><span>FINISHED · 24H</span><span></span></div><div id="gFin"></div></div>
-  <nav class="tabbar"><a href="#glance" data-to="gNow" class="on"><i></i>Now</a><a href="#glance" data-to="gAll"><i style="border-radius:3px"></i>Sessions</a><a href="#glance" data-to="gComms"><i style="border-radius:50%"></i>Comms</a><a href="#ledger"><i style="border-radius:2px"></i>Ledger</a></nav>
 </section>
+<nav class="tabbar" aria-label="Views"><a href="#glance" data-to="gNow" class="on"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M96 240l16-80-64-24L160 16l-16 80 64 24z"/></svg>Now</a><a href="#glance" data-to="gAll"><svg viewBox="0 0 256 256" aria-hidden="true"><rect x="32" y="48" width="192" height="160" rx="12"/><polyline points="80 104 112 128 80 152"/><line x1="132" y1="152" x2="172" y2="152"/></svg>Sessions</a><a href="#glance" data-to="gComms"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M45 177a96 96 0 1 1 34 34l-34 10a8 8 0 0 1-10-10z"/><line x1="96" y1="112" x2="160" y2="112"/><line x1="96" y1="144" x2="144" y2="144"/></svg>Comms</a><a href="#ledger" data-ledger><svg viewBox="0 0 256 256" aria-hidden="true"><polyline points="40 64 56 80 88 48"/><polyline points="40 128 56 144 88 112"/><polyline points="40 192 56 208 88 176"/><line x1="128" y1="64" x2="216" y2="64"/><line x1="128" y1="128" x2="216" y2="128"/><line x1="128" y1="192" x2="216" y2="192"/></svg>Ledger</a></nav>
 <div id="compose"><div class="box"><div class="k" id="cmK"></div><div class="t" id="cmT"></div><div class="d" id="cmD"></div>
   <textarea id="cmText" placeholder="Message this session…"></textarea>
   <div class="row"><span class="note" id="cmNote"></span><span style="display:flex;gap:8px"><button class="btn" id="cmCancel">CANCEL</button><button class="btn p" id="cmSend">SEND</button></span></div></div></div>
@@ -397,12 +426,15 @@ function route() {
   document.querySelectorAll(".view").forEach(e => e.classList.toggle("on", e.id === v));
   document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + v));
   document.body.classList.toggle("phone", v === "glance");
+  document.body.classList.toggle("mobile", innerWidth < 760 && (v === "glance" || v === "ledger"));
+  document.querySelectorAll(".tabbar a").forEach(a => a.classList.toggle("on", v === "ledger" ? a.hasAttribute("data-ledger") : a.dataset.to === "gNow"));
   window.VIEW = v; if (S) render(); if (v === "ledger") { L ? renderLedger() : null; loadLedger(); }
 }
 addEventListener("hashchange", route);
 document.querySelectorAll(".tabbar a[data-to]").forEach(a => a.onclick = e => { e.preventDefault();
-  document.querySelectorAll(".tabbar a").forEach(x => x.classList.toggle("on", x === a));
-  document.getElementById(a.dataset.to).scrollIntoView({behavior:"smooth"}); });
+  const go = () => { document.querySelectorAll(".tabbar a").forEach(x => x.classList.toggle("on", x === a));
+    document.getElementById(a.dataset.to).scrollIntoView({behavior: VIEW === "glance" ? "smooth" : "auto"}); };
+  if (VIEW !== "glance") { location.hash = "#glance"; setTimeout(go, 60); } else go(); });
 
 /* -------------------------------------------------------------- data */
 async function load() {
@@ -944,8 +976,9 @@ function renderLedger() {
     c.onclick = () => { lFilter = lFilter === k ? "all" : k; lSub = null; renderLedger(); }; cards.appendChild(c); }
   const subs = $("#lsubs"), opts = (SUB[lFilter] || []).map(([k, l]) => [k, l, rows.filter(r => subOf(r) === k && (lRel === "all" || relOf(r) === lRel)).length]).filter(x => x[2]);
   subs.hidden = opts.length < 2; subs.innerHTML = "";
+  if (opts.length > 1) opts.unshift([null, "All", opts.reduce((a, x) => a + x[2], 0)]);
   for (const [k, l, n] of opts) { const b = document.createElement("button"); b.className = "lchip" + (lSub === k ? " on" : "");
-    b.innerHTML = `${esc(l)}<b>${n}</b>`; b.onclick = () => { lSub = lSub === k ? null : k; renderLedger(); }; subs.appendChild(b); }
+    b.innerHTML = `${esc(l)}<b>${n}</b>`; b.setAttribute("aria-pressed", lSub === k); b.onclick = () => { lSub = k; renderLedger(); }; subs.appendChild(b); }
   const apprRows = rows.filter(r => r.b === "approver");
   const bulk = $("#lBulk"); bulk.hidden = !(apprRows.length && (lFilter === "waiting" || lSub === "approver"));
   bulk.textContent = `Copy one message for ${apprNames || "your approver"} (${apprRows.length})`;
@@ -968,7 +1001,7 @@ function renderLedger() {
   const list = rows.filter(r => (lRel === "all" || relOf(r) === lRel) && (extra(r) || inCard(r)) &&
     (!lQ || JSON.stringify(r).toLowerCase().includes(lQ.toLowerCase())));
   if (!list.length) body.innerHTML = `<tr><td colspan="7" class="empty">Nothing here yet. Sessions add their tickets as they reach milestones.</td></tr>`;
-  document.querySelectorAll("[data-g]").forEach(b => b.classList.toggle("on", b.dataset.g === lGroup));
+  document.querySelectorAll("[data-g]").forEach(b => { b.classList.toggle("on", b.dataset.g === lGroup); b.setAttribute("aria-pressed", b.dataset.g === lGroup); });
   const bOrder = {you:0, approver:1, review:2, todo:3, moving:4, release:5, hold:6, done:7, old:8};
   let groups, keyOf;
   if (lGroup === "release") {
@@ -999,7 +1032,7 @@ function renderLedger() {
       const tr = document.createElement("tr"); tr.className = "row" + (lOpen === id ? " open" : "") + (r.b === "done" || r.b === "old" ? " past" : "");
       tr.innerHTML = `<td><div class="lkey${ticketish(r.ticket) ? "" : " none"}">${esc(r.ticket)}</div>${prioOf(r) || relOf(r) !== NOREL ? `<span class="lmeta">${prioOf(r) ? `<b class="p${prioRank(r)}">${esc(prioOf(r).toUpperCase())}</b>` : ""}${relOf(r) !== NOREL ? `<i>${esc(relOf(r))}</i>` : ""}</span>` : ""}<span class="lfrom">${r.session ? esc(r.session.title) : r.source === "github" ? "from GitHub, no session" : r.source === "jira" ? "from Jira, no session" : ""}</span></td>
         <td class="lsum"><b>${esc(r.title || r.ticket)}</b>${r.summary ? `<span>${esc(short(r.summary, 200))}</span>` : ""}</td>
-        <td><span class="lst" style="--sc:${STCOL(r.status)}">${esc((r.status || "—").toUpperCase())}</span>${r.outdated ? `<span class="lout" title="${esc(r.outdated)}">⚠ ROW OUTDATED</span>` : ""}${r.jira_alert ? `<span class="lout" style="color:var(--amber)" title="${esc(r.jira_alert)}">💬 NEW JIRA COMMENT</span>` : ""}${r.jira_status ? `<span class="lout" style="color:${/fail|reject|reopen/i.test(r.jira_status) ? "var(--red)" : "var(--dim)"}" title="Jira's status differs from the session's row">JIRA: ${esc(r.jira_status.toUpperCase())}</span>` : ""}${r.jira_done ? `<span class="lout" style="color:var(--green)" title="The session's row says ${esc(r.status)}">JIRA: ${esc(r.jira_done.toUpperCase())}</span>` : ""}</td>
+        <td><span class="lst" style="--sc:${STCOL(r.status)}">${esc((r.status || "—").toUpperCase())}</span>${r.outdated ? `<span class="lout" title="${esc(r.outdated)}">⚠ ROW OUTDATED</span>` : ""}${r.jira_alert ? `<span class="lout" style="color:var(--amber)" title="${esc(r.jira_alert)}">💬 NEW JIRA COMMENT</span>` : ""}${r.jira_status ? `<span class="lout" style="color:${/fail|reject|reopen/i.test(r.jira_status) ? "var(--red)" : "var(--dim)"}" title="Jira's status differs from the session's row">JIRA: ${esc(r.jira_status.toUpperCase())}</span>` : ""}${r.jira_done ? `<span class="lout" style="color:var(--green)" title="The session's row says ${esc(r.status)}">JIRA: ${esc(r.jira_done.toUpperCase())}</span>` : ""}${fuTag(r)}</td>
         <td class="lpr">${prCell(r)}</td><td>${whoCell(r)}</td>
         <td class="lsince${old ? " old" : ""}">${ts ? ago(ts) : ""}</td>
         <td class="lactcell">${(r.source === "jira" || r.jira_alert) ? `<button class="lack" title="Hide this until someone comments on the ticket again">Mark done</button>` : ""}</td>`;
@@ -1017,10 +1050,18 @@ function renderLedger() {
             ${r.jira && r.jira.last_comment && !r.jira.last_comment.by_me ? `<h4 style="color:${r.jira.last_comment.for_me ? "var(--amber)" : "var(--dim)"}">LATEST JIRA COMMENT · ${esc(r.jira.last_comment.author.toUpperCase())}${r.jira.last_comment.for_me ? " · FOR YOU" : ""}</h4><p>${esc(r.jira.last_comment.excerpt)}</p>` : ""}
             ${r.more_prs ? `<h4>MORE PULL REQUESTS</h4><p>${r.more_prs.map(p => `<a target="_blank" href="${esc(p.url)}">${esc(p.repo.split("/").pop())} #${p.number}</a>`).join(", ")}</p>` : ""}
             ${r.also ? `<h4>ALSO TRACKED BY</h4><p>${esc(r.also.join(", "))}</p>` : ""}
+            ${r.reviewer_followup ? `<h4>YOU ASKED THE REVIEWER · ${esc(new Date(r.reviewer_followup.at * 1000).toLocaleString())}</h4><p class="fu">${esc(r.reviewer_followup.ask)}</p>
+              <h4 style="color:${r.reviewer_followup.state === "failed" ? "var(--red)" : r.reviewer_followup.state === "working" ? "var(--amber)" : "var(--green)"}">${r.reviewer_followup.state === "working" ? "THE REVIEWER IS WORKING ON IT" : r.reviewer_followup.state === "failed" ? "THE REVIEWER DIDN'T ANSWER" : "THE REVIEWER'S ANSWER"}</h4>${r.reviewer_followup.state === "working" ? "<p>Its answer appears here when it finishes, usually within a few minutes.</p>" : `<p class="fu">${esc(r.reviewer_followup.answer || "")}</p>`}` : ""}
             <h4>LAST UPDATED</h4><p>${r.updated ? new Date(r.updated * 1000).toLocaleString() + (r.source === "session" ? " by the session" : "") : "Not reported by a session yet."}</p>
             <div class="lact"><h4>ACT ON IT</h4>
-              <input class="lfind" data-find placeholder="Search sessions by name or project…" autocomplete="off">
-              <select data-to>${sessionOptions(r)}</select>
+              <div class="cbox" data-cbox>
+                <button type="button" class="cbtn" data-cbtn aria-haspopup="listbox" aria-expanded="false"><span class="cl" data-clabel></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+                <div class="cpop" hidden>
+                  <input class="lfind" data-find placeholder="Type to filter sessions…" autocomplete="off" aria-label="Filter sessions" role="combobox" aria-expanded="true" aria-autocomplete="list">
+                  <div class="cbl" role="listbox" aria-label="Sessions"></div>
+                </div>
+              </div>
+              <select data-to hidden>${sessionOptions(r)}</select>
               <textarea data-text>${esc(actText(r))}</textarea>
               <div class="row2"><button class="fb p" data-send>Send to this session</button>
                 ${document.body.classList.contains("phone") ? "" : `<a class="fb" data-new href="#">Start a new session</a>`}
@@ -1032,22 +1073,59 @@ function renderLedger() {
             ${(r.source === "jira" || r.jira_alert) ? `<button class="fb p" data-ack>Done, I've handled it</button>` : ""}</div></div></td>`;
         const sel = tr2.querySelector("[data-to]"), ta = tr2.querySelector("[data-text]"), note = tr2.querySelector("[data-note]");
         tr2.querySelectorAll("select,textarea,input").forEach(x => x.onclick = e => e.stopPropagation());
-        const find = tr2.querySelector("[data-find]");
-        // Typing narrows the session list; the best match is picked so Send goes where you expect.
-        find.oninput = () => { sel.innerHTML = sessionOptions(r, find.value);
-          if (find.value.trim() && sel.options.length) sel.selectedIndex = sel.options[0].value ? 0 : Math.min(1, sel.options.length - 1);
-          sel.onchange && sel.onchange(); };
-        find.onkeydown = e => { e.stopPropagation(); if (e.key === "Enter") { e.preventDefault(); sel.focus(); } };
+        // Session picker: a button showing the choice; it opens a list you filter by typing
+        // (arrow keys and Enter, or click). The hidden <select> keeps the chosen value.
+        const find = tr2.querySelector("[data-find]"), cbox = tr2.querySelector("[data-cbox]"),
+          cbtn = cbox.querySelector("[data-cbtn]"), pop = cbox.querySelector(".cpop"), cbl = cbox.querySelector(".cbl"),
+          clabel = cbox.querySelector("[data-clabel]");
+        const items = [...sel.options].filter(o => o.value).map(o => { const [t, ...m] = o.text.split(" · ");
+          return {value:o.value, title:t, meta:m.filter(Boolean).join(" · "), hay:o.text.toLowerCase()}; });
+        let shown = [], hi = 0;
+        const paint = () => { const it = items.find(i => i.value === sel.value);
+          clabel.innerHTML = it ? `<b>${esc(it.title)}</b>${it.meta ? `<em>${esc(it.meta)}</em>` : ""}` : `<em class="cph">Pick a session…</em>`; };
+        const draw = () => { const words = find.value.toLowerCase().split(/\s+/).filter(Boolean);
+          shown = items.filter(i => words.every(w => i.hay.includes(w)));
+          hi = Math.max(0, Math.min(hi, shown.length - 1));
+          cbl.innerHTML = shown.length ? shown.map((i, k) => `<div class="copt${k === hi ? " hi" : ""}" role="option" data-k="${k}" aria-selected="${i.value === sel.value}"><b>${esc(i.title)}</b>${i.meta ? `<em>${esc(i.meta)}</em>` : ""}</div>`).join("")
+            : `<div class="cnone">No session matches “${esc(find.value)}”</div>`;
+          const h = cbl.querySelector(".copt.hi"); if (h) h.scrollIntoView({block:"nearest"}); };
+        // The list floats above the page (position:fixed), so the table's overflow can't cut it off;
+        // it opens upwards when there's more room above the button than below it.
+        const place = () => { const b = cbtn.getBoundingClientRect(), below = innerHeight - b.bottom - 12, above = b.top - 12;
+          const up = below < 260 && above > below, room = Math.max(160, Math.min(360, up ? above : below));
+          Object.assign(pop.style, {left: b.left + "px", width: b.width + "px", maxHeight: room + "px",
+            top: up ? "" : b.bottom + 4 + "px", bottom: up ? innerHeight - b.top + 4 + "px" : ""}); };
+        const open = () => { pop.hidden = false; cbtn.setAttribute("aria-expanded", "true"); find.value = "";
+          hi = Math.max(0, items.findIndex(i => i.value === sel.value)); draw(); place(); find.focus();
+          addEventListener("scroll", place, true); addEventListener("resize", place);
+          setTimeout(() => document.addEventListener("mousedown", away), 0); };
+        const close = refocus => { pop.hidden = true; cbtn.setAttribute("aria-expanded", "false");
+          removeEventListener("scroll", place, true); removeEventListener("resize", place);
+          document.removeEventListener("mousedown", away); if (refocus) cbtn.focus(); };
+        const away = e => { if (!cbox.contains(e.target)) close(); };
+        const pick = k => { const it = shown[k]; if (!it) return; sel.value = it.value; paint(); close(true); sel.onchange && sel.onchange(); };
+        cbtn.onclick = e => { e.stopPropagation(); pop.hidden ? open() : close(true); };
+        cbtn.onkeydown = e => { if (e.key === "ArrowDown") { e.preventDefault(); open(); } };
+        pop.onclick = e => e.stopPropagation();
+        cbl.onmousedown = e => { const o = e.target.closest(".copt"); if (o) { e.preventDefault(); pick(+o.dataset.k); } };
+        find.oninput = () => { hi = 0; draw(); };
+        find.onkeydown = e => { e.stopPropagation();
+          if (e.key === "ArrowDown") { e.preventDefault(); hi = Math.min(hi + 1, shown.length - 1); draw(); }
+          else if (e.key === "ArrowUp") { e.preventDefault(); hi = Math.max(hi - 1, 0); draw(); }
+          else if (e.key === "Enter") { e.preventDefault(); pick(hi); }
+          else if (e.key === "Escape") { e.preventDefault(); close(true); } };
+        paint();
         const showListen = () => { const s = S && S.sessions.find(x => x.handle === sel.value);
           const dOn = S && S.dispatcher && ["listening", "restarting"].includes(S.dispatcher.state);
-          note.textContent = !sel.value ? "" : sel.value.startsWith("pr-reviewer#") ? "RUNS IN THE BACKGROUND · PICKS UP ITS REVIEW WHERE IT LEFT OFF" : s && s.listening ? "LISTENING · IT STARTS RIGHT AWAY" : dOn ? "ASLEEP · THE DISPATCHER WILL WAKE IT" : "ASLEEP · IT GETS THIS WHEN IT NEXT WAKES"; };
+          note.textContent = !sel.value ? "" : sel.value.startsWith("pr-reviewer#") ? "RUNS IN THE BACKGROUND · ITS ANSWER SHOWS ON THIS ROW" : s && s.listening ? "LISTENING · IT STARTS RIGHT AWAY" : dOn ? "ASLEEP · THE DISPATCHER WILL WAKE IT" : "ASLEEP · IT GETS THIS WHEN IT NEXT WAKES"; };
         sel.onchange = showListen; showListen();
         tr2.querySelector("[data-send]").onclick = async e => { e.stopPropagation(); if (!sel.value) return note.textContent = "PICK A SESSION FIRST";
           note.textContent = "SENDING…";
           try { await sendReply(sel.value, ta.value.trim()); note.style.color = "var(--green)";
             const name = sel.options[sel.selectedIndex].text.split(" · ")[0];
             if (r.source === "jira" || r.jira_alert) { await ackTicket(r, true); }
-            toast(`Sent to ${name}.`); }
+            toast(sel.value.startsWith("pr-reviewer#") ? "Sent. The reviewer is working on it; its answer will show on this row." : `Sent to ${name}.`);
+            if (sel.value.startsWith("pr-reviewer#")) loadLedger && loadLedger(); }
           catch (err) { note.style.color = "var(--red)"; note.textContent = "NOT SENT: " + err.message; } };
         const nl = tr2.querySelector("[data-new]");
         if (nl) nl.onclick = e => { e.stopPropagation(); e.preventDefault();
@@ -1072,6 +1150,12 @@ function renderLedger() {
   const gh = L.github_error ? `GitHub: ${esc(L.github_error)}` : L.github_at ? `GitHub checked ${ago(L.github_at)} ago` : "Checking GitHub…";
   const jr = L.jira_error ? ` Jira: ${esc(L.jira_error)}.` : L.jira_at ? ` Jira checked ${ago(L.jira_at)} ago.` : "";
   $("#lfoot").innerHTML = `${rows.filter(r => r.source === "session").length} rows from sessions, ${rows.filter(r => r.source === "github").length} open PRs and ${rows.filter(r => r.source === "jira").length} Jira tickets no session has reported. ${gh}.${jr}`;
+}
+function fuTag(r) {
+  const f = r.reviewer_followup; if (!f) return "";
+  if (f.state === "working") return `<span class="lout" style="color:var(--amber)">● REVIEWER WORKING ON YOUR MESSAGE</span>`;
+  if (f.state === "failed") return `<span class="lout">REVIEWER DIDN'T ANSWER</span>`;
+  return `<span class="lout" style="color:var(--green)">REVIEWER ANSWERED · OPEN TO READ</span>`;
 }
 function sessionOptions(r, q) {
   const words = (q || "").toLowerCase().split(/\s+/).filter(Boolean);

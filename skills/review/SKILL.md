@@ -55,7 +55,7 @@ Do the full review, but **do not submit the verdict** when the PR:
 - or you are unsure. Unsure means hold.
 
 To hold: create the review as a **pending** GitHub review, visible only to your user
-(`gh api repos/<owner>/<repo>/pulls/<N>/reviews -f body=@review.md`, with no `event`), then put it in your
+(`gh api repos/<owner>/<repo>/pulls/<N>/reviews -F body=@review.md`, with no `event`), then put it in your
 user's Needs you:
 `hallway ledger set "<TICKET or PR N>" --status "Needs review" --waiting-on you --need "Your call on <author>'s PR <N>: <why it needs you>. I'd <approve | request changes> because <reason>."`
 Tell your user in a few lines and stop. When they decide, submit the pending review with their verdict
