@@ -164,17 +164,24 @@ button,textarea{font:inherit;color:inherit}
 .qc.block .a{color:var(--red)}
 .qc .s{font:500 13px var(--sans);color:#e7f7fb;margin-top:5px}
 
-/* --- glance (phone) --- */
-#glance{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 0 calc(env(safe-area-inset-bottom) + 96px);background:#04080d;min-height:100vh}
-#glance .mt{padding:6px 22px 0;display:flex;justify-content:space-between;align-items:flex-end}
-#glance h3{font:600 28px var(--sans);margin:6px 0 0;color:#fff}
-#glance .ring{display:block;margin:4px auto 0}
-.gsec{font:600 10px var(--mono);letter-spacing:.2em;color:var(--dim);margin:22px 22px 6px;display:flex;justify-content:space-between}
-#glance .need{margin:10px 16px;border-radius:14px;border-left-width:1px}
-#glance .need .n2{font-size:15px}
-#glance .btn{padding:10px 14px;border-radius:9px;font-size:11px}
-#glance .msg{padding:12px 22px}
 body.mobile .tabbar{display:flex}
+/* Wide screens: the top bar is fixed, so the phone-style view starts below it. */
+/* Narrow screens: every view works, stacked, with room for the bottom tabs. */
+body.mobile .view{padding-bottom:calc(env(safe-area-inset-bottom) + 96px)}
+body.mobile #deck{position:static;min-height:100vh;padding:calc(env(safe-area-inset-top) + 14px) 12px calc(env(safe-area-inset-bottom) + 96px);box-sizing:border-box}
+body.mobile #deck .panel{position:static;width:auto;margin:0 0 12px}
+body.mobile #deck .panel .scroll{max-height:60vh}
+body.mobile #deck .right{display:flex}
+body.mobile #orbWrap{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:340px;margin:0 0 12px}
+body.mobile #deck .bottom{position:static;height:auto;margin:0 0 12px}
+body.mobile #wall{padding:calc(env(safe-area-inset-top) + 18px) 14px calc(env(safe-area-inset-bottom) + 96px)}
+body.mobile #wall{overflow-x:auto}
+body.mobile #wall h1{font-size:21px}
+body.mobile #focus{padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 96px)}
+body.mobile .focus{padding:20px 18px}
+.fnav{max-width:760px;margin:0 auto 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;font:500 11px var(--mono);letter-spacing:.12em;color:var(--text)}
+.fnav .fb[disabled]{opacity:.35;cursor:default}
+body.mobile #news{left:12px;right:12px;max-width:none;bottom:calc(env(safe-area-inset-bottom) + 84px)}
 body.mobile .top{display:none}
 body.mobile #ledger{padding-top:calc(env(safe-area-inset-top) + 18px)}
 .tabbar{position:fixed;left:0;right:0;bottom:0;display:none;justify-content:space-around;padding:10px 0 calc(env(safe-area-inset-bottom) + 10px);border-top:1px solid rgba(255,255,255,.06);background:rgba(4,8,13,.94);backdrop-filter:blur(10px);font:500 10px var(--sans);z-index:30}
@@ -295,7 +302,7 @@ body.mobile #ledger{padding-top:calc(env(safe-area-inset-top) + 18px)}
 .lfoot{margin-top:12px;font-size:12px;color:var(--faint)}
 .ltoast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#0e2230;border:1px solid var(--line2);color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;z-index:70;display:none}
 @media (max-width:900px){ #ledger{padding:calc(env(safe-area-inset-top) + 20px) 14px 100px} .lcards{grid-template-columns:repeat(2,1fr)} .ltab thead{display:none} .ltab table,.ltab tbody,.ltab tr,.ltab td{display:block} .ltab tr.row{padding:8px 2px} .ltab td{padding:4px 12px} .ldetbox{grid-template-columns:1fr} .lfrom{max-width:none} }
-body.phone .top{display:none}
+/* the phone view hides the desktop bar only on a narrow screen (body.mobile); on a wide one it stays, so you can switch views */
 #compose{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(2,5,9,.72);backdrop-filter:blur(6px);padding:16px}
 #compose.on{display:flex}
 #compose .box{width:min(560px,100%);border:1px solid var(--line2);border-radius:10px;background:linear-gradient(180deg,#0d1a26,#08111a);padding:20px 20px 16px;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 60px rgba(94,242,255,.08)}
@@ -314,6 +321,90 @@ body.phone .top{display:none}
 .msg{cursor:pointer}
 @media (max-width:1180px){ #deck .right{display:none} #orbWrap{right:22px} #deck .bottom{right:42px} }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style id="theme">
+/* ===== Theme: Chris's design law in Hallway colours (navy, cyan, amber). The logo keeps its own style. ===== */
+:root{
+  --sans:"Inter Tight",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  /* Readable text everywhere (4.5:1 or better on the navy); grey only for non-text marks */
+  --text:#e6f4f9; --dim:#cfe1e9; --faint:#a9c3ce;
+  --plate:#0c1722; --well:#0f1d2a; --well-h:#142636;
+  --r:10px;
+}
+html,body{font-family:var(--sans)}
+.logo{font-family:"Space Grotesk",ui-sans-serif,system-ui,sans-serif!important}
+*{text-shadow:none!important}
+/* Weights at or under 500; no wide tracking; sentence case is done by law.js */
+*:not(.logo):not(.logo *){letter-spacing:normal!important}
+b,strong,h1,h2,h3,h4,.n2,.st,.nm,.lsum b{font-weight:500!important}
+.ltab tr.grp td,.hud,.sec,.ph .t,.ph .c,.n1,.k,.lcard .l,.ltab thead th,.ldetbox h4,.lout,.note,.a,.tabs a,.chip,.lmeta,.gsec,.mt{
+  font-family:var(--sans)!important;font-size:12px!important;font-weight:500!important;text-transform:none!important}
+.lkey,.lpr,.lmeta b,.lmeta i,code{font-family:var(--mono)!important}
+/* Plates: flat, one radius, no glow, no edge stripes; state is a dot and a clause */
+.panel,.need,.lcard,.ltab,.ldetbox,.focus,.qc,.cpop,.cbtn,.lsearch,.seg,.lrel,.fb,.btn,.lchip,.chip,.tabs,.lact textarea,.lfind,#news,#compose .box{border-radius:var(--r)!important}
+.panel,.ltab,.ldetbox{background:var(--plate)!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+.need,.need.block{border:0!important;background:var(--plate)!important;box-shadow:none!important}
+.need .n1>span:first-child::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-right:8px;vertical-align:0}
+.need.block .n1>span:first-child::before{background:var(--red)}
+.need .n1,.need.block .n1{color:var(--text)!important}
+.lcard{background:var(--plate)!important;border:0!important;box-shadow:none!important}
+.lcard::after{display:none!important}
+.lcard .h{display:none!important}               /* captions that restate the card */
+.lcard .n{font-weight:500!important}
+.lcard.on{background:color-mix(in srgb,var(--c) 14%,var(--plate))!important;box-shadow:none!important}  /* selected = a wash */
+.lsub{display:none!important}                    /* "Click a row for details" */
+.glow{text-shadow:none!important}
+/* Status: a coloured dot and plain words, no outlined or glowing pill */
+.lst{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:var(--text)!important;font:500 13px var(--sans)!important}
+.lst::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sc);display:inline-block}
+.lout{color:var(--text)!important}
+/* Controls: a filled well is the affordance, not a hairline; one solid action per area */
+.btn,.fb,.lchip,.cbtn,.lrel,.lsearch,.lfind,.lact textarea,.lact select{border-color:transparent!important;background:var(--well)!important;color:#fff!important;box-shadow:none!important}
+.btn:hover,.fb:hover,.lchip:hover{background:var(--well-h)!important}
+.btn,.fb{font:500 13px var(--sans)!important;padding:9px 14px!important}
+.btn.p,.fb.p,.lbulk{background:var(--amber)!important;color:#1a1000!important;filter:none!important;box-shadow:none!important}
+:is(.btn,.fb,.lchip,.cbtn,.copt,.tabs a,a,button,input,textarea,select):focus-visible{outline:2px solid var(--cyan)!important;outline-offset:2px}
+.seg{background:var(--well)!important;border:0!important}
+.seg .lchip{background:transparent!important}
+.seg .lchip.on{background:color-mix(in srgb,var(--cyan) 18%,var(--well))!important}
+/* Top bar: dots and words instead of boxed capitals */
+.top{background:#07101a!important;border-bottom-color:transparent!important;box-shadow:none!important}
+.chip{border:0!important;background:none!important;color:var(--text)!important;font-size:13px!important;padding:6px 4px!important}
+.chip.zero{opacity:1!important;color:var(--faint)!important}
+.tabs{border:0!important;background:var(--well)!important}
+.tabs a{color:var(--text)!important;font-size:13px!important}
+.tabs a.on{background:color-mix(in srgb,var(--cyan) 18%,var(--well))!important;color:#fff!important}
+/* Ledger table */
+.ltab thead th{background:var(--plate)!important;color:var(--text)!important}
+.ltab tr.row{border-bottom-color:rgba(230,244,249,.06)!important}
+.ltab tr.row.open,.ltab tr.row:hover{background:rgba(94,242,255,.05)!important}
+.ltab tr.grp td{color:var(--text)!important}
+.lfrom,.lsince,.lsum span{color:var(--dim)!important}
+/* Motion carries information only: no blinking, pulsing or decorative waves */
+*,*::before,*::after{animation:none!important}
+#focus svg.wave{display:none!important}
+.focus{border:0!important;background:var(--plate)!important;box-shadow:none!important}
+.focus .q{font-weight:400!important}
+.qc{border:0!important;background:var(--plate)!important}
+.qc.cur{background:color-mix(in srgb,var(--amber) 14%,var(--plate))!important}
+#news{border:0!important;border-left:0!important;background:var(--plate)!important;box-shadow:0 18px 50px rgba(0,0,0,.55)!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.ldetbox a,.lact a:not(.fb),.msg a{color:var(--cyan)!important}
+.cur::after{display:none!important}
+/* Wall: sans labels, readable text, no dimming whole cards to show state (say it instead), no glow */
+.colh,.rowh,.rowh small,.tag{font-family:var(--sans)!important;font-weight:500!important;text-transform:none!important}
+.colh{font-size:12px!important;color:var(--text)!important;background:#060c13!important}
+.rowh{font-size:13px!important}
+.rowh small{font-size:12px!important;color:var(--dim)!important}
+.card{border:0!important;border-radius:var(--r)!important;background:var(--plate)!important;box-shadow:none!important}
+.card.wait{background:color-mix(in srgb,var(--amber) 12%,var(--plate))!important}
+.card.block{background:color-mix(in srgb,var(--red) 12%,var(--plate))!important}
+.card.done,.card.off{opacity:1!important}
+.card .ct{font-weight:500!important}
+.card .cs{color:var(--dim)!important;font-size:12.5px!important}
+.tag{border:0!important;background:var(--well)!important;color:var(--text)!important;border-radius:6px!important;font-size:11.5px!important}
+.card .bar{display:none!important}
+</style>
 </head>
 <body>
 <div class="top" id="top">
@@ -325,7 +416,7 @@ body.phone .top{display:none}
     <div class="chip" id="cMsgs"></div>
     <a class="chip rd" id="cDisp" hidden></a>
   </div>
-  <div class="tabs"><a href="#deck">DECK</a><a href="#ledger">LEDGER</a><a href="#wall">WALL</a><a href="#focus">FOCUS</a><a href="#glance">PHONE</a></div>
+  <div class="tabs"><a href="#deck">DECK</a><a href="#ledger">LEDGER</a><a href="#wall">WALL</a><a href="#focus">FOCUS</a></div>
   <div class="clock" id="clock"></div>
 </div>
 
@@ -382,15 +473,8 @@ body.phone .top{display:none}
 </section>
 
 <!-- ============ GLANCE ============ -->
-<section class="view" id="glance">
-  <div class="mt"><div><div class="hud" style="color:var(--cyan)">HALLWAY</div><h3 id="gTitle"></h3></div><div class="hud" id="gClock"></div></div>
-  <svg class="ring" id="gRing" width="330" height="210" viewBox="0 0 330 210"></svg>
-  <div id="gNow"><div class="gsec"><span>NEEDS YOU</span><span id="gNeedN"></span></div><div id="gNeed"></div></div>
-  <div id="gAll"><div class="gsec"><span>ALL SESSIONS · TAP TO MESSAGE</span><span id="gAllN"></span></div><div id="gList"></div></div>
-  <div id="gComms"><div class="gsec"><span>LIVE COMMS</span><span></span></div><div id="gFeed"></div></div>
-  <div id="gDone"><div class="gsec"><span>FINISHED · 24H</span><span></span></div><div id="gFin"></div></div>
-</section>
-<nav class="tabbar" aria-label="Views"><a href="#glance" data-to="gNow" class="on"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M96 240l16-80-64-24L160 16l-16 80 64 24z"/></svg>Now</a><a href="#glance" data-to="gAll"><svg viewBox="0 0 256 256" aria-hidden="true"><rect x="32" y="48" width="192" height="160" rx="12"/><polyline points="80 104 112 128 80 152"/><line x1="132" y1="152" x2="172" y2="152"/></svg>Sessions</a><a href="#glance" data-to="gComms"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M45 177a96 96 0 1 1 34 34l-34 10a8 8 0 0 1-10-10z"/><line x1="96" y1="112" x2="160" y2="112"/><line x1="96" y1="144" x2="144" y2="144"/></svg>Comms</a><a href="#ledger" data-ledger><svg viewBox="0 0 256 256" aria-hidden="true"><polyline points="40 64 56 80 88 48"/><polyline points="40 128 56 144 88 112"/><polyline points="40 192 56 208 88 176"/><line x1="128" y1="64" x2="216" y2="64"/><line x1="128" y1="128" x2="216" y2="128"/><line x1="128" y1="192" x2="216" y2="192"/></svg>Ledger</a></nav>
+
+<nav class="tabbar" aria-label="Views"><a href="#deck" data-v="deck"><svg viewBox="0 0 256 256" aria-hidden="true"><rect x="40" y="40" width="72" height="72" rx="10"/><rect x="144" y="40" width="72" height="72" rx="10"/><rect x="40" y="144" width="72" height="72" rx="10"/><rect x="144" y="144" width="72" height="72" rx="10"/></svg>Deck</a><a href="#ledger" data-v="ledger"><svg viewBox="0 0 256 256" aria-hidden="true"><polyline points="40 64 56 80 88 48"/><polyline points="40 128 56 144 88 112"/><polyline points="40 192 56 208 88 176"/><line x1="128" y1="64" x2="216" y2="64"/><line x1="128" y1="128" x2="216" y2="128"/><line x1="128" y1="192" x2="216" y2="192"/></svg>Ledger</a><a href="#focus" data-v="focus"><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="88"/><circle cx="128" cy="128" r="40"/></svg>Focus</a><a href="#wall" data-v="wall"><svg viewBox="0 0 256 256" aria-hidden="true"><line x1="64" y1="208" x2="64" y2="120"/><line x1="128" y1="208" x2="128" y2="48"/><line x1="192" y1="208" x2="192" y2="96"/></svg>Wall</a></nav>
 <div id="compose"><div class="box"><div class="k" id="cmK"></div><div class="t" id="cmT"></div><div class="d" id="cmD"></div>
   <textarea id="cmText" placeholder="Message this session…"></textarea>
   <div class="row"><span class="note" id="cmNote"></span><span style="display:flex;gap:8px"><button class="btn" id="cmCancel">CANCEL</button><button class="btn p" id="cmSend">SEND</button></span></div></div></div>
@@ -422,19 +506,19 @@ const sent = {};   // handle -> message id of a reply sent from here
 /* ------------------------------------------------------------ routing */
 function route() {
   let v = (location.hash || "").slice(1);
-  if (!["deck", "ledger", "wall", "focus", "glance"].includes(v)) v = innerWidth < 760 ? "glance" : "deck";
+  if (v === "glance") { v = "deck"; history.replaceState(null, "", "#deck"); }  // the old Now/Phone view became the responsive deck
+  if (!["deck", "ledger", "wall", "focus"].includes(v)) v = "deck";
   document.querySelectorAll(".view").forEach(e => e.classList.toggle("on", e.id === v));
   document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + v));
-  document.body.classList.toggle("phone", v === "glance");
-  document.body.classList.toggle("mobile", innerWidth < 760 && (v === "glance" || v === "ledger"));
-  document.querySelectorAll(".tabbar a").forEach(a => a.classList.toggle("on", v === "ledger" ? a.hasAttribute("data-ledger") : a.dataset.to === "gNow"));
+
+  document.body.classList.toggle("mobile", innerWidth < 760);
+  document.querySelectorAll(".tabbar a").forEach(a => a.classList.toggle("on", a.dataset.v === v));
   window.VIEW = v; if (S) render(); if (v === "ledger") { L ? renderLedger() : null; loadLedger(); }
 }
 addEventListener("hashchange", route);
-document.querySelectorAll(".tabbar a[data-to]").forEach(a => a.onclick = e => { e.preventDefault();
-  const go = () => { document.querySelectorAll(".tabbar a").forEach(x => x.classList.toggle("on", x === a));
-    document.getElementById(a.dataset.to).scrollIntoView({behavior: VIEW === "glance" ? "smooth" : "auto"}); };
-  if (VIEW !== "glance") { location.hash = "#glance"; setTimeout(go, 60); } else go(); });
+let wasMobile = innerWidth < 760;
+addEventListener("resize", () => { if ((innerWidth < 760) !== wasMobile) { wasMobile = innerWidth < 760; route(); } });
+
 
 /* -------------------------------------------------------------- data */
 async function load() {
@@ -531,14 +615,16 @@ $("#cmSend").onclick = async () => { const s = composeTo, v = $("#cmText").value
     $("#cmNote").textContent = "✓ SENT"; setTimeout(closeCompose, 700); }
   catch (e) { $("#cmNote").style.color = "var(--red)"; $("#cmNote").textContent = "NOT SENT: " + e.message; } };
 const byHandle = h => S.sessions.find(s => s.handle === h);
-const editing = () => document.activeElement && document.activeElement.tagName === "TEXTAREA" && document.activeElement.id !== "cmText";
+const editing = () => { const a = document.activeElement;
+  return !!(a && ((a.tagName === "TEXTAREA" && a.id !== "cmText") || (a.tagName === "INPUT" && a.id !== "lq"))) ||
+    !!document.querySelector(".cpop:not([hidden])"); };
 
 /* =============================================================== render */
 function render() {
   const att = attention(), live = S.sessions.filter(s => s.live).length;
   const nw = sessionsBy("wait").length, nb = sessionsBy("block").length;
   $("#cLive").innerHTML = `<span class="dot" style="background:var(--green);box-shadow:0 0 8px var(--green)"></span>${live} SESSIONS ONLINE`;
-  const nAll = nw + ledgerNeeds().length;
+  const nAll = needsYou().length;
   $("#cWait").innerHTML = `<span class="dot" style="background:var(--amber);${nAll ? "animation:blink 1.2s infinite" : ""}"></span>${nAll} WAITING ON YOU`;
   $("#cWait").classList.toggle("zero", !nAll);
   $("#cBlock").textContent = nb + " BLOCKED"; $("#cBlock").classList.toggle("zero", !nb);
@@ -552,8 +638,8 @@ function render() {
   if (dp.state === "none") { dc.textContent = "START A DISPATCHER · WAKES SLEEPING SESSIONS"; dc.href = startNew; }
   if (VIEW === "deck") renderDeck(att);
   if (VIEW === "wall") renderWall();
-  if (VIEW === "focus") renderFocus(att);
-  if (VIEW === "glance") renderGlance(att);
+  if (VIEW === "focus") renderFocus();
+
   feedMessages();
   firstLoad = false;
 }
@@ -568,6 +654,22 @@ function finished() {
   const seen = new Set();
   return out.sort((a, b) => b.at - a.at).filter(x => !seen.has(x.s.handle) && seen.add(x.s.handle)).slice(0, 8);
 }
+// Everything that needs the user, one list for the header, Deck, Focus and the Ledger's Needs you card:
+// the Ledger's "needs you" rows (including sessions asking a question that have no row). A row whose
+// session is waiting is shown as that session (with its Yes / Reply buttons), once.
+function needsYou() {
+  if (!S) return [];
+  if (!L) return sessionsBy("wait").map(s => ({key: s.handle, s, r: null}));
+  const rows = [...L.rows, ...sessionQuestions()].filter(r => bucketOf(r) === "you")
+    .sort((a, z) => (lSince(z) || 0) - (lSince(a) || 0));
+  const used = new Set(), out = [];
+  for (const r of rows) {
+    const s = r.session && S.sessions.find(x => x.handle === r.session.handle && x.state === "wait");
+    if (s && !used.has(s.handle)) { used.add(s.handle); out.push({key: s.handle, s, r}); }
+    else out.push({key: r.ticket + "|" + (r.pr || "") + "|" + (r.session ? r.session.handle : ""), s: null, r});
+  }
+  return out;
+}
 function ledgerNeeds() {
   if (!L) return [];
   const sessWaiting = new Set(attention().map(s => s.handle));
@@ -581,7 +683,7 @@ function ledgerCard(r) {
   d.innerHTML = `<div class="n1"><span>${src} · ${esc(r.ticket)}${r.project ? " · " + esc(r.project.toUpperCase()) : ""}</span><span>${lSince(r) ? ago(lSince(r)) : ""}</span></div>
     <div class="n2">${esc(r.title || r.ticket)}</div>
     <div class="n3">${esc(short(lc && !lc.by_me ? lc.author + ": " + lc.excerpt : (r.need || r.status), 240))}</div>
-    <div class="act"><button class="btn p" data-a="open">OPEN IN LEDGER</button>${(r.source === "jira" || r.jira_alert) ? `<button class="btn" data-a="done">MARK DONE</button>` : ""}</div>`;
+    <div class="act"><button class="btn p" data-a="open">OPEN IN LEDGER</button>${ackable(r) ? `<button class="btn" data-a="done">MARK DONE</button>` : ""}</div>`;
   d.querySelector('[data-a="open"]').onclick = () => {
     lOpen = r.ticket + "|" + (r.pr || "") + "|" + (r.session ? r.session.handle : "");
     lFilter = "all"; lSub = null; lQ = ""; const q = $("#lq"); if (q) q.value = "";
@@ -593,10 +695,9 @@ function ledgerCard(r) {
 function renderNeedList(el, att, opts) {
   if (editing() && el.contains(document.activeElement)) return;
   el.innerHTML = "";
-  const extra = ledgerNeeds();
-  if (!att.length && !extra.length) { el.innerHTML = `<div class="empty"><b>Nothing needs you.</b>${(n => n === 1 ? "1 session is" : n + " sessions are")(S.sessions.filter(s => s.state === "work").length)} working. When one finishes by asking you something, it shows up here. To message any session, tap it.</div>`; return; }
-  for (const s of att) el.appendChild(needCard(s, opts));
-  for (const r of extra) el.appendChild(ledgerCard(r));
+  const items = needsYou();
+  if (!items.length) { el.innerHTML = `<div class="empty"><b>Nothing needs you.</b>${(n => n === 1 ? "1 session is" : n + " sessions are")(S.sessions.filter(s => s.state === "work").length)} working. When one finishes by asking you something, it shows up here. To message any session, tap it.</div>`; return; }
+  for (const it of items) el.appendChild(it.s ? needCard(it.s, opts) : ledgerCard(it.r));
 }
 function renderFinished(el) {
   const f = finished(); el.innerHTML = f.length ? "" : `<div class="empty" style="padding:8px 16px">Nothing finished yet today.</div>`;
@@ -605,7 +706,7 @@ function renderFinished(el) {
   return f.length;
 }
 function renderDeck(att) {
-  $("#needCount").textContent = (att.length + ledgerNeeds().length) + " OPEN";
+  $("#needCount").textContent = needsYou().length + " OPEN";
   renderNeedList($("#needList"), att, {});
   $("#finCount").textContent = renderFinished($("#finList"));
   buildOrbit();
@@ -757,7 +858,7 @@ function msgEl(m, typing) {
 function feedMessages() {
   const fresh = [];
   for (const m of [...S.messages].reverse()) if (!seenMsgs.has(m.id)) { seenMsgs.add(m.id); if (!firstLoad) fresh.push(m); }
-  for (const [el, n] of [[$("#feed"), 40], [$("#gFeed"), 6]]) {
+  for (const [el, n] of [[$("#feed"), 40]]) {
     if (firstLoad || !el.children.length) { el.innerHTML = ""; S.messages.slice(0, n).forEach(m => el.appendChild(msgEl(m, false))); continue; }
     for (const m of fresh) { el.prepend(msgEl(m, true)); while (el.children.length > n) el.lastChild.remove(); }
   }
@@ -806,36 +907,58 @@ addEventListener("resize", () => { if (VIEW === "wall") drawFlows(); });
 
 /* ----------------------------------------------------------------- focus */
 let focusOn = null, focusSig = "";
-function renderFocus(att) {
+function renderFocus() {
   const h = new Date().getHours(), part = h < 5 ? "Working late" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
-  const nw = sessionsBy("wait").length, nb = sessionsBy("block").length, nwork = sessionsBy("work").length;
-  const words = ["No sessions", "One session", "Two sessions", "Three sessions", "Four sessions", "Five sessions"];
-  $("#fGreet").innerHTML = nw ? `${part}. <b>${words[nw] || nw + " sessions"}</b> need${nw === 1 ? "s" : ""} you.` : `${part}. Nothing needs you right now.`;
-  $("#fSub").textContent = `${nwork} working${nb ? `, ${nb} blocked on someone else` : ""}. ${S.sessions.filter(s => s.live).length} online in total.`;
+  const items = needsYou(), n = items.length, nb = sessionsBy("block").length, nwork = sessionsBy("work").length;
+  const words = ["Nothing", "One thing", "Two things", "Three things", "Four things", "Five things", "Six things", "Seven things", "Eight things", "Nine things"];
+  $("#fGreet").innerHTML = n ? `${part}. <b>${words[n] || n + " things"}</b> need${n === 1 ? "s" : ""} you.` : `${part}. Nothing needs you right now.`;
+  $("#fSub").textContent = `${nwork} session${nwork === 1 ? "" : "s"} working${nb ? `, ${nb} blocked on someone else` : ""}. ${S.sessions.filter(s => s.live).length} online in total.`;
   if (editing()) return;
-  const cur = att.find(s => s.handle === focusOn) || att[0];
-  const sig = (cur ? cur.handle + cur.said + replyStatus(cur.handle) : "none") + att.map(s => s.handle).join();
+  const cur = items.find(it => it.key === focusOn) || items[0];
+  const sig = (cur ? cur.key + (cur.s ? cur.s.said + replyStatus(cur.s.handle) : (cur.r.need || "") + (cur.r.status || "")) : "none") + items.map(it => it.key).join();
   if (sig === focusSig) return; focusSig = sig;
   const card = $("#fCard"), q = $("#fQueue");
-  if (!cur) { card.innerHTML = `<div class="focus" style="border-color:var(--line2);text-align:center"><div class="q" style="margin:4px 0 8px">All clear.</div><div style="color:#93afba">When a session finishes by asking you something, it appears here as one decision at a time.</div></div>`; q.innerHTML = ""; return; }
-  focusOn = cur.handle;
-  const col = COL[cur.state], ctx = context(cur.said);
-  const bullets = [...(ctx ? [["now", ctx]] : []), ...cur.updates.slice(0, -1).reverse().slice(0, 3).map(u => [clockT(u.at), u.text]), ...(cur.prompt ? [["you asked", cur.prompt]] : [])];
-  card.innerHTML = `<div class="focus ${cur.state}">
-    <div class="who"><svg width="44" height="44" viewBox="0 0 44 44"><polygon points="22,2 40,12 40,32 22,42 4,32 4,12" fill="${col}22" stroke="${col}" stroke-width="1.5"/><circle cx="22" cy="22" r="5" fill="${col}"><animate attributeName="r" values="4;6;4" dur="1.6s" repeatCount="indefinite"/></circle></svg>
-      <div><div class="nm">${esc(cur.title)}</div><div class="mt">${esc(cur.group.toUpperCase())}${cur.branch ? " · " + esc(cur.branch.toUpperCase()) : ""}${cur.pr ? " · PR #" + cur.pr : ""} · ${cur.state === "wait" ? "WAITING" : "BLOCKED"} ${ago(cur.since).toUpperCase()}</div></div></div>
-    <div class="q">${esc(cur.state === "wait" ? question(cur.said) : cur.said)}</div>
-    <ul>${bullets.map(([k, v]) => `<li><em>${esc(k)}</em>${esc(short(v, 200))}</li>`).join("")}</ul>
-    <textarea id="fText" placeholder="Answer ${esc(cur.title)}…"></textarea>
-    <div class="acts">${cur.state === "wait" ? `<button class="fb p" data-q="Yes, go ahead.">Yes, go ahead</button><button class="fb" data-q="No, hold off for now.">No, hold off</button>` : ""}<button class="fb" data-send>Send answer</button>${cur.host ? `<a class="fb" href="claude://claude.ai/epitaxy/${esc(cur.host)}">Open session</a>` : ""}</div>
-    <div class="sent" id="fSent">${replyStatus(cur.handle)}</div></div>`;
-  const go = async text => { $("#fSent").textContent = "SENDING…"; try { await sendReply(cur.handle, text); focusSig = ""; } catch (e) { $("#fSent").textContent = "NOT SENT: " + e.message; } };
+  if (!cur) { card.innerHTML = `<div class="focus" style="border-color:var(--line2);text-align:center"><div class="q" style="margin:4px 0 8px">All clear.</div><div style="color:#93afba">When something needs you, it appears here as one decision at a time.</div></div>`; q.innerHTML = ""; return; }
+  focusOn = cur.key;
+  const idx = items.indexOf(cur), nav = `<div class="fnav"><button class="fb" data-prev ${idx ? "" : "disabled"}>‹ Previous</button><span>${idx + 1} of ${n}</span><button class="fb" data-next ${idx < n - 1 ? "" : "disabled"}>Next ›</button></div>`;
+  if (cur.s) {
+    const s = cur.s, col = COL[s.state], ctx = context(s.said);
+    const bullets = [...(ctx ? [["now", ctx]] : []), ...s.updates.slice(0, -1).reverse().slice(0, 3).map(u => [clockT(u.at), u.text]), ...(s.prompt ? [["you asked", s.prompt]] : [])];
+    card.innerHTML = `${nav}<div class="focus ${s.state}">
+      <div class="who"><svg width="44" height="44" viewBox="0 0 44 44"><polygon points="22,2 40,12 40,32 22,42 4,32 4,12" fill="${col}22" stroke="${col}" stroke-width="1.5"/><circle cx="22" cy="22" r="5" fill="${col}"><animate attributeName="r" values="4;6;4" dur="1.6s" repeatCount="indefinite"/></circle></svg>
+        <div><div class="nm">${esc(s.title)}</div><div class="mt">${esc((s.group || "").toUpperCase())}${s.branch ? " · " + esc(s.branch.toUpperCase()) : ""}${s.pr ? " · PR #" + s.pr : ""} · WAITING ${ago(s.since).toUpperCase()}</div></div></div>
+      <div class="q">${esc(question(s.said))}</div>
+      <ul>${bullets.map(([k, v]) => `<li><em>${esc(k)}</em>${esc(short(v, 200))}</li>`).join("")}</ul>
+      <textarea id="fText" placeholder="Answer ${esc(s.title)}…"></textarea>
+      <div class="acts"><button class="fb p" data-q="Yes, go ahead.">Yes, go ahead</button><button class="fb" data-q="No, hold off for now.">No, hold off</button><button class="fb" data-send>Send answer</button>${s.host && !document.body.classList.contains("mobile") ? `<a class="fb" href="claude://claude.ai/epitaxy/${esc(s.host)}">Open session</a>` : ""}</div>
+      <div class="sent" id="fSent">${replyStatus(s.handle)}</div></div>`;
+  } else {
+    const r = cur.r, lc = r.jira && r.jira.last_comment, sess = r.session || null;
+    const num = (String(r.pr || "").match(/(\d{3,})/) || r.ticket.match(/^PR (\d+)$/) || [])[1];
+    const to = sess && sess.handle ? (sess.handle === "pr-reviewer" ? (num ? "pr-reviewer#" + num : "") : sess.handle) : "";
+    card.innerHTML = `${nav}<div class="focus wait">
+      <div class="who"><div><div class="nm">${esc(r.ticket)} · ${esc(r.title || "")}</div><div class="mt">${esc((r.project || "").toUpperCase())} · ${esc((r.status || "").toUpperCase())}${lSince(r) ? " · " + ago(lSince(r)).toUpperCase() : ""}${sess && sess.title ? " · " + esc(sess.title.toUpperCase()) : ""}</div></div></div>
+      <div class="q">${esc(r.need || r.status || "")}</div>
+      ${lc && !lc.by_me ? `<ul><li><em>${esc(lc.author)}</em>${esc(short(lc.excerpt, 260))}</li></ul>` : ""}
+      ${to ? `<textarea id="fText" placeholder="Answer ${esc(sess.title || "the session")}…"></textarea>` : ""}
+      <div class="acts">${to ? `<button class="fb p" data-send>Send answer</button>` : ""}<button class="fb" data-led>Open in Ledger</button>${r.pr_live ? `<a class="fb" target="_blank" href="${esc(r.pr_live.url)}">Open PR #${r.pr_live.number}</a>` : ""}${r.jira && r.jira.url ? `<a class="fb" target="_blank" href="${esc(r.jira.url)}">Open ${esc(r.ticket)}</a>` : ""}</div>
+      <div class="sent" id="fSent">${to ? replyStatus(to) : ""}</div></div>`;
+    card.dataset.to = to;
+    card.querySelector("[data-led]").onclick = () => { lOpen = cur.key; lScrollTo = cur.key; location.hash = "#ledger"; };
+  }
+  const to = cur.s ? cur.s.handle : card.dataset.to;
+  const go = async text => { $("#fSent").textContent = "SENDING…"; try { await sendReply(to, text); focusSig = ""; } catch (e) { $("#fSent").textContent = "NOT SENT: " + e.message; } };
   card.querySelectorAll("[data-q]").forEach(b => b.onclick = () => go(b.dataset.q));
-  card.querySelector("[data-send]").onclick = () => { const v = $("#fText").value.trim(); if (v) go(v); };
+  const sb = card.querySelector("[data-send]"); if (sb) sb.onclick = () => { const v = $("#fText").value.trim(); if (v) go(v); };
+  const step = d => { focusOn = items[idx + d].key; focusSig = ""; renderFocus(); };
+  const pv = card.querySelector("[data-prev]"); if (pv) pv.onclick = () => idx && step(-1);
+  const nx = card.querySelector("[data-next]"); if (nx) nx.onclick = () => idx < n - 1 && step(1);
   q.innerHTML = "";
-  for (const s of att) { const b = document.createElement("button"); b.className = "qc " + s.state + (s.handle === cur.handle ? " cur" : "");
-    b.innerHTML = `<div class="a">${s.handle === cur.handle ? "NOW · " : ""}${s.state === "wait" ? "WAITING " + ago(s.since).toUpperCase() : "BLOCKED · NOT ON YOU"}</div><div class="s">${esc(s.title)}: ${esc(short(s.state === "wait" ? question(s.said) : s.said, 90))}</div>`;
-    b.onclick = () => { focusOn = s.handle; focusSig = ""; renderFocus(attention()); }; q.appendChild(b); }
+  for (const it of items) { const b = document.createElement("button"); b.className = "qc wait" + (it.key === cur.key ? " cur" : "");
+    const title = it.s ? it.s.title : it.r.ticket + " · " + (it.r.title || ""), txt = it.s ? question(it.s.said) : (it.r.need || it.r.status || "");
+    const since = it.s ? it.s.since : lSince(it.r);
+    b.innerHTML = `<div class="a">${it.key === cur.key ? "NOW · " : ""}WAITING ${since ? ago(since).toUpperCase() : ""}</div><div class="s">${esc(title)}: ${esc(short(txt, 90))}</div>`;
+    b.onclick = () => { focusOn = it.key; focusSig = ""; renderFocus(); }; q.appendChild(b); }
 }
 const wps = [0, 1, 2].map(i => svg("path", {fill:"none", stroke:["#5ef2ff", "#ffb547", "#9b8cff"][i], "stroke-width":i ? 1 : 1.6, opacity:i ? .45 : .9}, $("#wave")));
 function tickWave(now) { if (VIEW !== "focus") return; const t = now / 1000, amp = S && sessionsBy("wait").length ? 1 : .35;
@@ -843,32 +966,9 @@ function tickWave(now) { if (VIEW !== "focus") return; const t = now / 1000, amp
     const y = 40 + amp * env * (Math.sin(x * .028 + t * (2.2 + k * .6) + k) * 15 + Math.sin(x * .061 - t * 3.1) * 7) * (.65 + .35 * Math.sin(t * 1.3 + k));
     d += (x ? "L" : "M") + x + "," + y.toFixed(1); } p.setAttribute("d", d); }); }
 
-/* ----------------------------------------------------------------- glance */
+
 let ringSig = "";
-function renderGlance(att) {
-  const nw = sessionsBy("wait").length;
-  $("#gTitle").textContent = nw ? nw + " need" + (nw === 1 ? "s" : "") + " you" : "All clear";
-  $("#gNeedN").textContent = att.length + ledgerNeeds().length;
-  renderNeedList($("#gNeed"), att, {phone:true, group:true});
-  renderFinished($("#gFin"));
-  const order = {wait:0, block:1, work:2, idle:3, done:4}, list = $("#gList");
-  const all = [...S.sessions].sort((a, b) => (b.live - a.live) || order[a.state] - order[b.state] || b.active - a.active);
-  $("#gAllN").textContent = all.length; list.innerHTML = "";
-  for (const x of all) { const b = document.createElement("button"); b.className = "srow";
-    b.innerHTML = `<span class="sd" style="background:${COL[x.state]};box-shadow:0 0 8px ${COL[x.state]}"></span><span style="min-width:0"><div class="st">${esc(x.title)}</div><div class="ss">${esc(short(x.state === "wait" ? question(x.said) : (x.said || x.prompt), 140))}</div><div class="sk" style="color:${COL[x.state]}">${LABEL[x.state]} · ${esc(x.group.toUpperCase())}${x.live ? "" : " · CLOSED"}</div></span>`;
-    b.onclick = () => compose(x); list.appendChild(b); }
-  const counts = {work:sessionsBy("work").length + sessionsBy("idle").filter(s => s.live).length, wait:nw, block:sessionsBy("block").length};
-  const sig = JSON.stringify(counts); if (sig === ringSig) return; ringSig = sig;
-  const s = $("#gRing"); s.innerHTML = ""; const cx = 165, cy = 108, total = Math.max(1, S.sessions.filter(x => x.live).length);
-  [[92, "#5ef2ff", counts.work], [76, "#ffb547", counts.wait], [60, "#ff5470", counts.block]].forEach(([r, col, n], i) => { const L = 2 * Math.PI * r;
-    svg("circle", {cx, cy, r, fill:"none", stroke:col, "stroke-opacity":.13, "stroke-width":11}, s);
-    const a = svg("circle", {cx, cy, r, fill:"none", stroke:col, "stroke-width":11, "stroke-linecap":"round", transform:`rotate(-90 ${cx} ${cy})`, style:`filter:drop-shadow(0 0 6px ${col});stroke-dasharray:0 ${L};transition:stroke-dasharray 1.4s cubic-bezier(.2,.8,.2,1) ${.2 + i * .2}s`}, s);
-    setTimeout(() => a.style.strokeDasharray = `${n ? Math.max(.04, n / total) * L : 0} ${L}`, 60); });
-  const t = svg("text", {x:cx, y:cy + 6, "text-anchor":"middle", fill:"#fff", "font-family":"Space Grotesk, sans-serif", "font-size":36, "font-weight":600}, s); t.textContent = S.sessions.filter(x => x.live).length;
-  const u = svg("text", {x:cx, y:cy + 26, "text-anchor":"middle", fill:"#7b97a6", "font-family":"JetBrains Mono, monospace", "font-size":9, "letter-spacing":2}, s); u.textContent = "ONLINE";
-  [["WORKING " + counts.work, "#5ef2ff", 8, 22, "start"], ["NEED YOU " + counts.wait, "#ffb547", 322, 22, "end"], ["BLOCKED " + counts.block, "#ff5470", 322, 40, "end"]].forEach(([l, c, x, y, an]) => {
-    const tt = svg("text", {x, y, "text-anchor":an, fill:c, "font-family":"JetBrains Mono, monospace", "font-size":10, "letter-spacing":1}, s); tt.textContent = l; });
-}
+
 
 
 /* ================================================================ ledger */
@@ -895,7 +995,8 @@ const OLD_DAYS = 45;
 const GROUP = {you:"needs", todo:"todo", approver:"waiting", review:"waiting", moving:"active", hold:"active", release:"shipping", done:"done", old:"old"};
 // In progress, but its session has not touched the row in two days and is not running.
 const stalled = r => r.b === "moving" && r.updated && Date.now() / 1000 - r.updated > 2 * 86400 && !(r.session && r.session.live);
-const isReview = r => r.source === "review" || /needs review|review requested/i.test(r.status || "") || /^Review:/.test(r.title || "");
+const ackable = r => r.source === "jira" || r.source === "mention" || r.jira_alert;
+const isReview = r => r.source === "review" || r.source === "mention" || /needs review|review requested/i.test(r.status || "") || /^Review:/.test(r.title || "");
 const subOf = r => r.b === "review" && r.waiting_on === "ci" ? "ci" : r.b === "you" && isReview(r) ? "reviews" : stalled(r) ? "stalled" : r.b;
 function bucketOf(r) {
   const st = (r.status || "").toLowerCase(), w = r.waiting_on || "";
@@ -953,7 +1054,14 @@ function sessionQuestions() {
       session: {handle: s.handle, title: s.title, host: s.host, live: s.live, group: s.group}};
   });
 }
+// What the user has typed (and picked) in each open row's Act on it box, so a refresh never erases it.
+const lDrafts = {};
 function renderLedger() {
+  const a = document.activeElement, caret = a && a.matches && a.matches(".ldet [data-text]") ? [a.selectionStart, a.selectionEnd] : null;
+  renderLedgerRows();
+  if (caret) { const t = document.querySelector(".ldet [data-text]"); if (t) { t.focus(); t.setSelectionRange(caret[0], caret[1]); } }
+}
+function renderLedgerRows() {
   if (!L) return;
   const rows = [...L.rows, ...sessionQuestions()].map(r => ({...r, b:bucketOf(r)}));
   const apprNames = L.approvers.map(personName).join(", ");
@@ -1030,12 +1138,12 @@ function renderLedger() {
       const id = r.ticket + "|" + (r.pr || "") + "|" + (r.session ? r.session.handle : ""), ts = lSince(r);
       const old = ts && Date.now() / 1000 - ts > 86400 && ["you", "approver", "review"].includes(r.b);
       const tr = document.createElement("tr"); tr.className = "row" + (lOpen === id ? " open" : "") + (r.b === "done" || r.b === "old" ? " past" : "");
-      tr.innerHTML = `<td><div class="lkey${ticketish(r.ticket) ? "" : " none"}">${esc(r.ticket)}</div>${prioOf(r) || relOf(r) !== NOREL ? `<span class="lmeta">${prioOf(r) ? `<b class="p${prioRank(r)}">${esc(prioOf(r).toUpperCase())}</b>` : ""}${relOf(r) !== NOREL ? `<i>${esc(relOf(r))}</i>` : ""}</span>` : ""}<span class="lfrom">${r.session ? esc(r.session.title) : r.source === "github" ? "from GitHub, no session" : r.source === "jira" ? "from Jira, no session" : ""}</span></td>
+      tr.innerHTML = `<td><div class="lkey${ticketish(r.ticket) ? "" : " none"}">${esc(r.ticket)}</div>${prioOf(r) || relOf(r) !== NOREL ? `<span class="lmeta">${prioOf(r) ? `<b class="p${prioRank(r)}">${esc(prioOf(r).toUpperCase())}</b>` : ""}${relOf(r) !== NOREL ? `<i>${esc(relOf(r))}</i>` : ""}</span>` : ""}<span class="lfrom">${r.session ? esc(r.session.title) : r.source === "github" ? "from GitHub, no session" : r.source === "jira" ? "from Jira, no session" : r.source === "mention" ? "GitHub mention" : ""}</span></td>
         <td class="lsum"><b>${esc(r.title || r.ticket)}</b>${r.summary ? `<span>${esc(short(r.summary, 200))}</span>` : ""}</td>
         <td><span class="lst" style="--sc:${STCOL(r.status)}">${esc((r.status || "—").toUpperCase())}</span>${r.outdated ? `<span class="lout" title="${esc(r.outdated)}">⚠ ROW OUTDATED</span>` : ""}${r.jira_alert ? `<span class="lout" style="color:var(--amber)" title="${esc(r.jira_alert)}">💬 NEW JIRA COMMENT</span>` : ""}${r.jira_status ? `<span class="lout" style="color:${/fail|reject|reopen/i.test(r.jira_status) ? "var(--red)" : "var(--dim)"}" title="Jira's status differs from the session's row">JIRA: ${esc(r.jira_status.toUpperCase())}</span>` : ""}${r.jira_done ? `<span class="lout" style="color:var(--green)" title="The session's row says ${esc(r.status)}">JIRA: ${esc(r.jira_done.toUpperCase())}</span>` : ""}${fuTag(r)}</td>
         <td class="lpr">${prCell(r)}</td><td>${whoCell(r)}</td>
         <td class="lsince${old ? " old" : ""}">${ts ? ago(ts) : ""}</td>
-        <td class="lactcell">${(r.source === "jira" || r.jira_alert) ? `<button class="lack" title="Hide this until someone comments on the ticket again">Mark done</button>` : ""}</td>`;
+        <td class="lactcell">${ackable(r) ? `<button class="lack" title="Hide this until someone comments on the ticket again">Mark done</button>` : ""}</td>`;
       tr.onclick = () => { lOpen = lOpen === id ? null : id; renderLedger(); };
       const qa = tr.querySelector(".lack"); if (qa) qa.onclick = e => { e.stopPropagation(); ackTicket(r); };
       body.appendChild(tr);
@@ -1062,17 +1170,21 @@ function renderLedger() {
                 </div>
               </div>
               <select data-to hidden>${sessionOptions(r)}</select>
-              <textarea data-text>${esc(actText(r))}</textarea>
+              <textarea data-text placeholder="${sess && sess.title ? `Your answer to ${esc(sess.title)}…` : "What should the session do?"}">${esc(lDrafts[id] && lDrafts[id].text !== undefined ? lDrafts[id].text : sess && sess.title ? "" : actText(r))}</textarea>
               <div class="row2"><button class="fb p" data-send>Send to this session</button>
-                ${document.body.classList.contains("phone") ? "" : `<a class="fb" data-new href="#">Start a new session</a>`}
+                ${document.body.classList.contains("mobile") ? "" : `<a class="fb" data-new href="#">Start a new session</a>`}
                 <span class="note" data-note></span></div></div></div>
-          <div class="lacts">${sess && sess.host && !document.body.classList.contains("phone") ? `<a class="fb p" href="claude://claude.ai/epitaxy/${esc(sess.host)}">Open the session</a>` : ""}
+          <div class="lacts">${sess && sess.host && !document.body.classList.contains("mobile") ? `<a class="fb" href="claude://claude.ai/epitaxy/${esc(sess.host)}">Open the session</a>` : ""}
             ${sess && sess.handle ? `<button class="fb" data-msg>Message the session</button>` : ""}
             ${(r.jira && r.jira.url) || jira ? `<a class="fb" target="_blank" href="${esc((r.jira && r.jira.url) || jira)}">Open ${esc(r.ticket)} in Jira</a>` : ""}
+            ${r.mention_url ? `<a class="fb" target="_blank" href="${esc(r.mention_url)}">Open the mention on GitHub</a>` : ""}
             ${r.pr_live ? `<a class="fb" target="_blank" href="${esc(r.pr_live.url)}">Open PR #${r.pr_live.number}</a>` : ""}
-            ${(r.source === "jira" || r.jira_alert) ? `<button class="fb p" data-ack>Done, I've handled it</button>` : ""}</div></div></td>`;
+            ${ackable(r) ? `<button class="fb" data-ack>Done, I've handled it</button>` : ""}</div></div></td>`;
         const sel = tr2.querySelector("[data-to]"), ta = tr2.querySelector("[data-text]"), note = tr2.querySelector("[data-note]");
         tr2.querySelectorAll("select,textarea,input").forEach(x => x.onclick = e => e.stopPropagation());
+        const draft = lDrafts[id] || (lDrafts[id] = {});
+        if (draft.to && [...sel.options].some(o => o.value === draft.to)) sel.value = draft.to;
+        ta.oninput = () => { draft.text = ta.value; };
         // Session picker: a button showing the choice; it opens a list you filter by typing
         // (arrow keys and Enter, or click). The hidden <select> keeps the chosen value.
         const find = tr2.querySelector("[data-find]"), cbox = tr2.querySelector("[data-cbox]"),
@@ -1103,7 +1215,7 @@ function renderLedger() {
           removeEventListener("scroll", place, true); removeEventListener("resize", place);
           document.removeEventListener("mousedown", away); if (refocus) cbtn.focus(); };
         const away = e => { if (!cbox.contains(e.target)) close(); };
-        const pick = k => { const it = shown[k]; if (!it) return; sel.value = it.value; paint(); close(true); sel.onchange && sel.onchange(); };
+        const pick = k => { const it = shown[k]; if (!it) return; sel.value = it.value; draft.to = it.value; paint(); close(true); sel.onchange && sel.onchange(); };
         cbtn.onclick = e => { e.stopPropagation(); pop.hidden ? open() : close(true); };
         cbtn.onkeydown = e => { if (e.key === "ArrowDown") { e.preventDefault(); open(); } };
         pop.onclick = e => e.stopPropagation();
@@ -1121,17 +1233,18 @@ function renderLedger() {
         sel.onchange = showListen; showListen();
         tr2.querySelector("[data-send]").onclick = async e => { e.stopPropagation(); if (!sel.value) return note.textContent = "PICK A SESSION FIRST";
           note.textContent = "SENDING…";
-          try { await sendReply(sel.value, ta.value.trim()); note.style.color = "var(--green)";
+          if (!ta.value.trim()) return note.textContent = "WRITE YOUR MESSAGE FIRST";
+          try { await sendReply(sel.value, ta.value.trim()); note.style.color = "var(--green)"; delete lDrafts[id]; ta.value = "";
             const name = sel.options[sel.selectedIndex].text.split(" · ")[0];
-            if (r.source === "jira" || r.jira_alert) { await ackTicket(r, true); }
+            if (ackable(r)) { await ackTicket(r, true); }
             toast(sel.value.startsWith("pr-reviewer#") ? "Sent. The reviewer is working on it; its answer will show on this row." : `Sent to ${name}.`);
             if (sel.value.startsWith("pr-reviewer#")) loadLedger && loadLedger(); }
           catch (err) { note.style.color = "var(--red)"; note.textContent = "NOT SENT: " + err.message; } };
         const nl = tr2.querySelector("[data-new]");
         if (nl) nl.onclick = e => { e.stopPropagation(); e.preventDefault();
-          const q = new URLSearchParams({q: ta.value.trim()}); if (r.folder) q.append("folder", r.folder);
+          const q = new URLSearchParams({q: ta.value.trim() || actText(r)}); if (r.folder) q.append("folder", r.folder);
           location.href = "claude://code/new?" + q.toString();
-          if (r.source === "jira" || r.jira_alert) ackTicket(r, true); };
+          if (ackable(r)) ackTicket(r, true); };
         const ab = tr2.querySelector("[data-ack]");
         if (ab) ab.onclick = e => { e.stopPropagation(); ackTicket(r); };
         const mb = tr2.querySelector("[data-msg]");
@@ -1189,7 +1302,7 @@ async function ackTicket(r, quiet) {
   try {
     const res = await fetch("/api/ack", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ticket:r.ticket, until})});
     if (!res.ok) throw 0;
-    L.rows = L.rows.filter(x => !(x.ticket === r.ticket && x.source === "jira")).map(x => x.ticket === r.ticket ? {...x, jira_alert:""} : x);
+    L.rows = L.rows.filter(x => !(x.ticket === r.ticket && (x.source === "jira" || x.source === "mention"))).map(x => x.ticket === r.ticket ? {...x, jira_alert:""} : x);
     renderLedger(); if (!quiet) toast(`${r.ticket} cleared. It comes back if someone comments again.`);
     lastAck = r.ticket;
   } catch (e) { toast("Couldn't clear it. Try again."); }
@@ -1205,8 +1318,6 @@ loadLedger();
 setInterval(() => { const stale = Date.now() - lastOk > 15000;
   $("#clock").textContent = stale ? "OFFLINE · LAST " + (lastOk ? new Date(lastOk).toLocaleTimeString([], {hour12:false}) : "—") : new Date().toLocaleTimeString([], {hour12:false});
   $("#clock").classList.toggle("stale", stale);
-  $("#gClock").textContent = stale ? "OFFLINE" : new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
-  $("#gClock").classList.toggle("stale", stale);
   document.querySelectorAll("[data-since]").forEach(e => e.textContent = ago(+e.dataset.since)); }, 1000);
 
 function loop(now) { tickPackets(now); tickWave(now); requestAnimationFrame(loop); }
@@ -1214,6 +1325,57 @@ requestAnimationFrame(loop);
 route(); load();
 let timer = setInterval(load, 4000);
 document.addEventListener("visibilitychange", () => { clearInterval(timer); if (!document.hidden) { load(); timer = setInterval(load, 4000); } });
+</script>
+<script id="theme-js">
+// Theme: sentence case for labels written in capitals, and one solid action per area (design law).
+(function () {
+  const KEEP = new Set(("PR PRS CI QA UTC EST AWS API ID US EU GFI OK KMS IAM DB SSO URL UI HTTP HTTPS CSV AM PM " +
+    "IMAP SMTP TLDR DM AI MCP IP DNS VPN VPC S3 SQL JSON CSS HTML JS DEV CSA MOD RBC SAML OAUTH").split(" "));
+  const caps = s => /[A-Z]{2}/.test(s) && !/[a-z]/.test(s);
+  // Proper names keep their capital: products, plus the people and sessions the deck knows about.
+  const PROPER = new Set("JIRA GITHUB SLACK KERIO ELOQUENS ADMINIO HALLWAY CODERABBIT ANTONIOS JIRA'S".split(" "));
+  function proper() {
+    try {
+      const dk = (typeof S !== "undefined" && S) || {}, lg = (typeof L !== "undefined" && L) || {};
+      const people = (lg.approvers || []).concat((lg.rows || []).map(r => r.jira && r.jira.last_comment && r.jira.last_comment.author).filter(Boolean));
+      people.forEach(n => String(n).split(/[\s.]+/).forEach(w => w.length > 2 && PROPER.add(w.toUpperCase())));
+    } catch (e) {}
+  }
+  const titleCase = w => w.charAt(0) + w.slice(1).toLowerCase();
+  function sentence(s) {
+    let first = !/^\s*\d/.test(s);   // "22 SESSIONS ONLINE" -> "22 sessions online"
+    return s.replace(/[A-Za-z][A-Za-z0-9'.\-#]*/g, w => {
+      let out;
+      if (/\d/.test(w) || /^[A-Z]{2,10}-\d+/.test(w) || KEEP.has(w.replace(/[^A-Z0-9]/g, ""))) out = w;
+      else if (PROPER.has(w.toUpperCase())) out = titleCase(w);
+      else out = w.toLowerCase();
+      if (first) { out = out.charAt(0).toUpperCase() + out.slice(1); first = false; }
+      return out;
+    });
+  }
+  function walk(root) {
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n =>
+      n.parentElement && !n.parentElement.closest(".logo,.lkey,.lpr,code,script,style,textarea,.lmeta") && caps(n.nodeValue)
+        ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT});
+    const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+    for (const n of nodes) n.nodeValue = sentence(n.nodeValue);
+  }
+  // One solid (amber) action per area: keep the first, the rest become quiet filled buttons.
+  // A list of cards (the Deck's Needs you) is one area, so its cards' buttons are all quiet.
+  function onePrimary(root) {
+    root.querySelectorAll("#needList .btn.p").forEach(b => b.classList.remove("p"));
+    root.querySelectorAll(".need,.ldet,.focus,.lact,.act,.acts,.lacts,.row2").forEach(area => {
+      const ps = [...area.querySelectorAll(".btn.p,.fb.p")];
+      ps.slice(1).forEach(b => b.classList.remove("p"));
+    });
+  }
+  let queued = false;
+  const run = () => { queued = false; proper(); obs.disconnect(); walk(document.body); onePrimary(document.body); obs.observe(document.body, {subtree: true, childList: true, characterData: true}); };
+  const obs = new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(run); } });
+  document.addEventListener("DOMContentLoaded", () => {
+    run();
+  });
+})();
 </script>
 </body>
 </html>

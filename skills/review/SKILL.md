@@ -39,20 +39,21 @@ these exist, steps 1 and 2 are the review; don't mention the missing tools.
 Give each finding a severity, **Critical, High, Medium or Low**, and say whether it has to change **in this
 PR** or can be **done after the merge** (a follow-up, a rollout step).
 
-## 5. Hold it for your user when it needs their judgement
-Do the full review, but **do not submit the verdict** when the PR:
-- makes or changes a **design decision**: architecture, data model, API shape, product or UX direction,
-  or a trade-off the description argues for;
-- changes a **core or widely used part of the system**: the main request or job pipeline, authentication,
-  payments, data storage, anything most users' traffic goes through;
-- touches a **subtle or critical subject**: security, privacy or customer data beyond a straightforward fix,
-  billing, legal or compliance, or behaviour customers will notice;
-- is a **self-improvement change**: it changes how agents or automation behave (prompts, model or
-  evaluation settings, agent instructions or skills, review or CI gates, release, auto-merge or
-  auto-approve rules);
-- matches a rule in `~/.claude/hallway/review-rules.md`, if that file exists (your user's own list of
-  what they want to see; it can also relax the list above);
-- or you are unsure. Unsure means hold.
+## 5. Hold it for your user only when it truly needs them
+First answer two questions: what is the impact on customers, and what is the impact on infrastructure?
+If you can answer both confidently and positively (the PR is strong, does what it says and does it well,
+its tests cover the cases that matter, and nothing worries you), submit the verdict yourself, even when
+the PR touches auth, security, billing, customer data, infrastructure or CI. A sensitive area alone is
+not a reason to hold. Hold it only when:
+- it adds or changes a **feature or behaviour someone could reasonably disagree with** (it locks some
+  users out, removes an option, changes what customers see or can do) and nothing shows that decision
+  was already made;
+- you have a **real concern you couldn't resolve**: a risk to customers or infrastructure, unclear
+  intent, or a critical path the tests don't cover;
+- you **can't confidently say** it does what it should, or what its impact is;
+- or it matches a rule in `~/.claude/hallway/review-rules.md`, if that file exists (your user's own list).
+
+When you approve a sensitive PR yourself, say in one line of the review why its impact is fine.
 
 To hold: create the review as a **pending** GitHub review, visible only to your user
 (`gh api repos/<owner>/<repo>/pulls/<N>/reviews -F body=@review.md`, with no `event`), then put it in your

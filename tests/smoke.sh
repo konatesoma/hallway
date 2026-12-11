@@ -75,9 +75,9 @@ ok "inbox names a peer sender as a session, not the user" 'C $SA inbox --all | g
 # waiting for mail costs nothing and wakes the session only for its user or an urgent peer
 waitfor(){ printf '{"session_id":"%s","cwd":"%s"}' $SA "$T/work/checkout" | run python3 "$BIN" wait --timeout $1 > "$T/wait.out" 2>/dev/null; echo $? > "$T/wait.rc"; }
 waitfor 6 & W=$!; sleep 1.5
-C $SB send s-aaaaaaaa -s "fyi" -m "just so you know" >/dev/null
+C $SB send s-aaaaaaaa --quiet -s "fyi" -m "just so you know" >/dev/null
 wait $W
-ok "a normal peer message does not wake the session" '[ "$(cat "$T/wait.rc")" = 0 ]'
+ok "a --quiet peer message does not wake the session" '[ "$(cat "$T/wait.rc")" = 0 ]'
 waitfor 20 & W=$!; sleep 1.5
 ok "only one waiter runs per session"        'printf "{\"session_id\":\"%s\",\"cwd\":\"%s\"}" $SA "$T/work/checkout" | run python3 "$BIN" wait --timeout 20 >/dev/null 2>&1'
 sqlite3 "$T/.claude/hallway/hallway.db" "insert into messages (id, ts, sender, recipient, subject, body, priority, tags) values ('mdeck01', strftime('%s','now'), 'you', 's-aaaaaaaa', 'from the deck', 'Ship it after lunch.', 'high', 'from-deck')"

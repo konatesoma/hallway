@@ -40,8 +40,10 @@ Longer messages: `hallway send <handle> -s "Subject" -m - <<'EOF' ... EOF`. Add 
 
 ## Reaching another session
 Always use `hallway send`. A running session's Hallway listener delivers the message within seconds.
-For a session the desktop app has put to sleep, add `--urgent`: the Hallway dispatcher wakes it, and its
-listener then delivers. Do not also send it with the app's session messaging
+A direct message wakes its receiver by default: a sleeping or stopped session is woken by the Hallway
+dispatcher, and its listener then delivers. Never tell your user a session will only see a message when
+they reopen it. Add `--quiet` for an FYI that can wait. A message to a #channel only wakes sessions with
+`--urgent`. Don't reply to pure acknowledgements: each reply wakes the other session. Do not also send it with the app's session messaging
 (`mcp__ccd_session_mgmt__send_message`) or the `SendMessage` tool: those are refused between sessions in
 different permission modes, and the message would arrive twice.
 
