@@ -3420,12 +3420,13 @@ def cmd_handled(conn, args):
 # What's new, newest first. The deck shows entries newer than what the viewer dismissed;
 # the first session after an update tells the user once, in one line, with how to turn it on.
 WHATS_NEW = [
-    ("0.17.6", "A cleaner deck, and nothing slips past you",
-     "The deck has a new look that follows a design system: plain labels, one main button per area, readable "
-     "text and calm status dots. It adapts to any screen, so your phone gets every view. Focus walks you through "
-     "everything that needs you, one card at a time, and every count matches. Needs you now also catches GitHub "
-     "@-mentions and pull requests where the author answered your requested changes, and a message from one "
-     "session wakes the other."),
+    ("0.17.6", "A cleaner deck", [
+        "New look: plain labels, one main button per area, status dots",
+        "Works on any screen; your phone gets every view",
+        "Focus shows what needs you, one card at a time",
+        "Needs you catches GitHub @-mentions and answered change requests",
+        "A message from one session now wakes the other",
+    ]),
     ("0.17.5", "See the reviewer's answer",
      "When you message the background PR reviewer from the Ledger, the row now shows that it's working on "
      "your message, then its answer. The session picker under Act on it is a searchable list, and on a "

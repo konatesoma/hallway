@@ -249,7 +249,7 @@ body.mobile #ledger{padding-top:calc(env(safe-area-inset-top) + 18px)}
 .lfind:focus{outline:none;border-color:#5ef2ff}
 #news{position:fixed;right:18px;bottom:18px;z-index:60;max-width:420px;background:#0b1520;border:1px solid var(--line2);border-left:3px solid #5ef2ff;border-radius:10px;padding:14px 16px;box-shadow:0 10px 40px rgba(0,0,0,.5);font:400 13px var(--sans);color:var(--text)}
 #news .nh{font:600 10.5px var(--mono);letter-spacing:.16em;color:#5ef2ff;margin-bottom:8px}
-#news p{margin:0 0 8px;line-height:1.45}#news code{font:12px var(--mono);color:#c3a6ff}
+#news p{margin:0 0 8px;line-height:1.45}#news ul{margin:0 0 10px;padding-left:18px;line-height:1.45}#news li{margin:0 0 3px}#news code{font:12px var(--mono);color:#c3a6ff}
 #news button{margin-top:4px}
 .ltab tr.grp{cursor:pointer;user-select:none}
 .lmeta{display:flex;gap:6px;align-items:center;margin:3px 0 2px;font:600 9.5px var(--mono);letter-spacing:.08em}
@@ -541,7 +541,9 @@ function renderNews() {
   if (!items.length) { if (el) el.remove(); return; }
   if (!el) { el = document.createElement("div"); el.id = "news"; document.body.appendChild(el); }
   const md = t => esc(t).replace(/`([^`]+)`/g, "<code>$1</code>");
-  el.innerHTML = `<div class="nh">WHAT'S NEW IN HALLWAY</div>` + items.map(n => `<p><b>${esc(n.title)}</b> ${md(n.text)}</p>`).join("") +
+  el.innerHTML = `<div class="nh">WHAT'S NEW IN HALLWAY</div>` + items.map(n => Array.isArray(n.text)
+      ? `<p><b>${esc(n.title)}</b></p><ul>${n.text.map(t => `<li>${md(t)}</li>`).join("")}</ul>`
+      : `<p><b>${esc(n.title)}</b> ${md(n.text)}</p>`).join("") +
     `<button class="fb">Got it</button>`;
   el.querySelector("button").onclick = () => { try { localStorage.setItem("hallway.newsSeen", list[0].version); } catch (e) {} el.remove(); };
 }
